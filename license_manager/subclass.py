@@ -35,6 +35,21 @@ class PermissiveLicense(License):
         patent = "yes" if self.patent_grant else "no"  # 특허 여부 표시
         return f"{base}\n  Family: permissive (patent grant: {patent})"
 
+    def score(self, answers):
+        """허용형 점수: 단순함/상업적 이용을 선호하면 가점한다.
+
+        :param answers: 질문 키 -> 불리언 답변 딕셔너리.
+        :return: 기본 점수에 허용형 가점을 더한 값.
+        """
+        score = super().score(answers)  # 부모의 기본 점수에서 시작
+        # 단순함이나 상업적 이용을 원하면 허용형이 잘 맞는다
+        if answers.get("wants_simple") or answers.get("allow_commercial"):
+            score += 2
+        # 특허 허여가 필요하고 그걸 제공하면 +1
+        if answers.get("needs_patent_grant") and self.patent_grant:
+            score += 1
+        return score
+
     def recommended_for(self):
         """허용형 라이선스가 어울리는 상황을 알려준다.
 
@@ -69,6 +84,25 @@ class CopyleftLicense(License):
         """
         base = super().summary()  # 부모 요약을 그대로 재사용
         return f"{base}\n  Family: copyleft (scope: {self.copyleft_scope})"
+
+    def score(self, answers):
+        """카피레프트 점수: 파생물 공개를 원하면 가점한다.
+
+        :param answers: 질문 키 -> 불리언 답변 딕셔너리.
+        :return: 기본 점수에 카피레프트 가점을 더한 값.
+        """
+        score = super().score(answers)  # 부모의 기본 점수에서 시작
+        # 수정본을 공개해야 하면 카피레프트가 잘 맞는다
+        if answers.get("share_change"):
+            score += 2
+        # 네트워크 서비스면 AGPL(network 범위)에 +1
+        if (answers.get("is_network_service")
+                and self.copyleft_scope == "network"):
+            score += 1
+        # GPL 계열은 모두 특허 허여를 제공한다
+        if answers.get("needs_patent_grant"):
+            score += 1
+        return score
 
     def recommended_for(self):
         """카피레프트 라이선스가 어울리는 상황을 알려준다.

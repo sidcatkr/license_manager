@@ -62,6 +62,24 @@ class License:
             return self._fill_placeholders(holder, year)
         raise TypeError("holder는 문자열, year는 None이 아니어야 합니다")
 
+    def score(self, answers):
+        """사용자 답변에 대한 기본 적합도 점수를 계산한다.
+
+        자식 클래스는 super().score(answers)로 이 값을 이어받는다.
+
+        :param answers: 질문 키 -> 불리언 답변 딕셔너리.
+        :return: 기본 점수(정수).
+        """
+        score = 0
+        # 상업적 이용을 원하고, 그걸 허용하는 라이선스면 +1
+        if (answers.get("allow_commercial")
+                and "commercial-use" in self.permissions):
+            score += 1
+        # 단순함을 원하고, 의무가 적은(1개 이하) 라이선스면 +1
+        if answers.get("wants_simple") and len(self.conditions) <= 1:
+            score += 1
+        return score
+
     def _format_tags(self, label, tags):
         """태그 그룹 하나를 읽기 좋은 한 줄로 만든다 (내부용).
 
@@ -83,3 +101,17 @@ class License:
         text = text.replace("{holder}", holder)  # 저작권자 채우기
         text = text.replace("{year}", year)      # 연도 채우기
         return text
+
+
+def recommend(answers, catalog):
+    """답변에 가장 잘 맞는 순서로 라이선스를 정렬한다.
+
+    :param answers: 질문 키 -> 불리언 답변 딕셔너리.
+    :param catalog: SPDX id -> License 딕셔너리.
+    :return: 점수 높은 순으로 정렬된 (License, 점수) 목록.
+    """
+    # 카탈로그의 모든 라이선스에 점수를 메긴다
+    results = [(lic, lic.score(answers)) for lic in catalog.values()]
+    # 점수 순으로 정렬한다
+    results = sorted(results, key=lambda pair: pair[1])
+    return results
