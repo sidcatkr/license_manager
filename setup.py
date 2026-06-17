@@ -1,6 +1,12 @@
-"""패키지 설정 (뼈대).
+"""license_manager 패키지 설정."""
 
-setuptools 메타데이터는 이후 단계에서 채운다.
-"""
+from setuptools import setup
 
-# TODO: setuptools.setup() 설정
+setup(
+    name="license_manager",
+    version="1.0.0",
+    author="이정민",
+    description="Recommend open-source licenses from a few questions.",
+    packages=["license_manager"],
+    python_requires=">=3.7",
+)

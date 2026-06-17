@@ -1,4 +1,17 @@
-"""license_manager 패키지: 오픈소스 라이선스를 추천해 주는 도구 (뼈대)."""
+"""license_manager: 오픈소스 라이선스를 추천해 주는 대화형 도구.
 
-# 모듈을 구현한 뒤 여기서 주요 클래스를 외부로 노출할 예정
-__version__ = "0.0.0"
+주요 클래스와 추천 함수를 여기서 다시 노출해, from license_manager
+import License 처럼 바로 가져다 쓸 수 있게 한다.
+"""
+
+from license_manager.core import License, recommend
+from license_manager.subclass import CopyleftLicense, PermissiveLicense
+
+__version__ = "1.0.0"
+
+__all__ = [
+    "License",
+    "PermissiveLicense",
+    "CopyleftLicense",
+    "recommend",
+]
