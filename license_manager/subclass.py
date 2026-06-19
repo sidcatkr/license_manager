@@ -93,7 +93,7 @@ class CopyleftLicense(License):
         """
         score = super().score(answers)  # 부모의 기본 점수에서 시작
         # 수정본을 공개해야 하면 카피레프트가 잘 맞는다
-        if answers.get("share_change"):
+        if answers.get("share_changes"):
             score += 2
         # 네트워크 서비스면 AGPL(network 범위)에 +1
         if (answers.get("is_network_service")
