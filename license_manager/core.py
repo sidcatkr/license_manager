@@ -98,8 +98,8 @@ class License:
         :return: 값이 채워진 본문.
         """
         text = self._body_template
-        text = text.replace("{holder}", holder)  # 저작권자 채우기
-        text = text.replace("{year}", year)      # 연도 채우기
+        text = text.replace("{holder}", holder)       # 저작권자 채우기
+        text = text.replace("{year}", str(year))      # 연도 채우기(문자열로)
         return text
 
 
