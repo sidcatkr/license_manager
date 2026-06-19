@@ -112,6 +112,6 @@ def recommend(answers, catalog):
     """
     # 카탈로그의 모든 라이선스에 점수를 메긴다
     results = [(lic, lic.score(answers)) for lic in catalog.values()]
-    # 점수 순으로 정렬한다
-    results = sorted(results, key=lambda pair: pair[1])
+    # 점수가 높은 것이 먼저 오도록 음수를 붙여 정렬한다
+    results = sorted(results, key=lambda pair: -pair[1])
     return results
