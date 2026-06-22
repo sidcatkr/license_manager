@@ -86,3 +86,4 @@ output is in [results.md](results.md).
 - Student ID: 202620884
 - Name: 이정민
 - Course: Python Programming (final project)
+- Repository: https://github.com/sidcatkr/license_manager
